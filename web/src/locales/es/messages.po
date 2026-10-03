@@ -2392,6 +2392,10 @@ msgstr "Ocultar detalles"
 msgid "Hide details for {label}"
 msgstr "Ocultar detalles de {label}"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Hide info button (QR code) on main menu"
+msgstr ""
+
 #: src/pages/ShotAnalyzer/components/shotChart/compare/CompareMetricContent.jsx
 #: src/pages/ShotAnalyzer/components/shotChart/single/SingleShotChart.jsx
 msgid "Hide legend"

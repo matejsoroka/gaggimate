@@ -19,6 +19,7 @@ export const CHECKBOX_KEYS = [
   'heaterCoordinationEnabled',
   'delayAdjust',
   'clock24hFormat',
+  'hideInfoButton',
   'autowakeupEnabled',
   'smartGrindToggle',
 ];
