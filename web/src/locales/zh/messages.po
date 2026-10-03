@@ -178,6 +178,10 @@ msgstr "已预装几条曲线，让你立即开始使用，从经典的 9 bar �
 msgid "A given alpha behaves faster in time at 80 SPS because it is applied more often. Tune the two alpha values independently for your installed sample rate. Changing sample rate resets both values to 0.80 at 10 SPS or 0.40 at 80 SPS as sensible starting points."
 msgstr "在 80 SPS 下，相同的 alpha 值在时间上响应更快，因为它被更频繁地应用。请根据实际安装的采样率分别调整两个 alpha 值。更改采样率会将两个值重置为合理的起始值：10 SPS 时为 0.80，80 SPS 时为 0.40。"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "A key is saved. Type a new one to replace it."
+msgstr ""
+
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Access Point Password"
 msgstr "热点密码"
@@ -364,6 +368,10 @@ msgstr "此环境不支持动画帧。"
 #: src/pages/ShotAnalyzer/components/shotChart/controls/compareControls.jsx
 msgid "Annotations"
 msgstr "注释"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "API key"
+msgstr ""
 
 #: src/app/AppSettings.jsx
 #: src/components/Navigation.jsx
@@ -814,6 +822,10 @@ msgstr "注意：高压热水"
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "celsius"
 msgstr "摄氏度"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Celsius"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/components/shotChart/single/SingleShotMetricPreview.jsx
 msgid "Chart & Metrics"
@@ -1764,6 +1776,10 @@ msgstr "启用智能研磨"
 msgid "Enable standby display"
 msgstr "启用待机显示"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Enable Weather"
+msgstr ""
+
 #: src/components/MachineProfileControl.jsx
 msgid "Enabled"
 msgstr "已启用"
@@ -2006,6 +2022,10 @@ msgstr "五"
 #: src/components/PumpFlowCalibration/ResultsPanel.jsx
 msgid "factor"
 msgstr "系数"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Fahrenheit"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/services/LibraryService.js
 msgid "Failed to load shot {idStr}: HTTP {status}"
@@ -2752,6 +2772,10 @@ msgstr "本地浏览器存储 (WEB)"
 msgid "Local browser time is used."
 msgstr "使用本地浏览器时间。"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Location"
+msgstr ""
+
 #: src/pages/ShotHistory/index.jsx
 msgid "Longest Duration"
 msgstr "时长最长"
@@ -3477,6 +3501,10 @@ msgstr "在 iOS 设备上打开“家庭”App，选择“添加配件”，然�
 #: src/pages/ShotAnalyzer/components/EmptyState.jsx
 msgid "Opens imported external shots and profiles temporarily without saving them to the browser library."
 msgstr "临时打开导入的外部萃取和曲线，不保存到浏览器库中。"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "OpenWeather API Key"
+msgstr ""
 
 #: src/pages/ProfileEdit/ProfileMainInformation.jsx
 msgid "Optional description for this profile"
@@ -5093,6 +5121,10 @@ msgstr "最多显示最近 100 条萃取记录。可使用筛选条件缩小范�
 msgid "Shown when the scale briefly loses connection during the brew. In this case, weight is ignored for stop detection for that brew, even if the scale reconnects later."
 msgstr "冲煮过程中秤短暂断开连接时显示。此时，即使秤之后重新连接，本次冲煮的停止检测也会忽略重量。"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Shows the current weather from OpenWeather below the clock on the standby screen. A free API key is available at openweathermap.org; new keys can take up to 2 hours to activate. Enabling or disabling the plugin needs a restart."
+msgstr ""
+
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Shuts off the process ahead of time based on the flow rate to account for any dripping or delays in the control."
 msgstr "根据流量提前停止过程，以补偿滴落或控制延迟。"
@@ -6135,6 +6167,10 @@ msgstr "引号内的值未闭合。"
 msgid "Unfavorite"
 msgstr "取消收藏"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Units"
+msgstr ""
+
 #: src/components/PumpFlowCalibration/usePumpFlowCalibration.js
 msgid "unknown"
 msgstr "未知"
@@ -6572,6 +6608,10 @@ msgstr "水箱水位低"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "弱"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Weather Plugin"
+msgstr ""
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

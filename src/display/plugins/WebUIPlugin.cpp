@@ -609,6 +609,14 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) {
                 settings->setMahlkonigRecipeProfiles(request->arg("mahlkonigRecipeProfiles"));
             if (request->hasArg("mahlkonigRealStatus"))
                 settings->setMahlkonigRealStatus(parseBoolArg(request->arg("mahlkonigRealStatus")));
+            if (request->hasArg("weatherActive"))
+                settings->setWeatherActive(parseBoolArg(request->arg("weatherActive")));
+            if (request->hasArg("weatherApiKey") && request->arg("weatherApiKey") != "---unchanged---")
+                settings->setWeatherApiKey(request->arg("weatherApiKey"));
+            if (request->hasArg("weatherLocation"))
+                settings->setWeatherLocation(request->arg("weatherLocation"));
+            if (request->hasArg("weatherUnits"))
+                settings->setWeatherUnits(request->arg("weatherUnits").toInt());
             if (request->hasArg("homeAssistant"))
                 settings->setHomeAssistant(parseBoolArg(request->arg("homeAssistant")));
             if (request->hasArg("haUser"))
@@ -826,6 +834,11 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) {
     doc["mahlkonigRealStatus"] = settings.isMahlkonigRealStatus();
     doc["apMode"] = apMode; // read-only, the setup wizard offers Wi-Fi setup in AP mode
     doc["deviceIp"] = apMode ? WIFI_AP_IP.toString() : WiFi.localIP().toString(); // read-only, for plugin setup hints
+    doc["weatherActive"] = settings.isWeatherActive();
+    // The real key never leaves the device; the browser sends the placeholder back to keep it.
+    doc["weatherApiKey"] = settings.getWeatherApiKey().isEmpty() ? "" : "---unchanged---";
+    doc["weatherLocation"] = settings.getWeatherLocation();
+    doc["weatherUnits"] = settings.getWeatherUnits();
     doc["momentaryButtons"] = settings.isMomentaryButtons();
     doc["flushDuration"] = settings.getFlushDuration();
     doc["warnWaterLevel"] = settings.getWarnWaterLevel();

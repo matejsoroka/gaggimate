@@ -182,6 +182,10 @@ msgstr "Alcuni profili sono preinstallati per iniziare subito, da una classica e
 msgid "A given alpha behaves faster in time at 80 SPS because it is applied more often. Tune the two alpha values independently for your installed sample rate. Changing sample rate resets both values to 0.80 at 10 SPS or 0.40 at 80 SPS as sensible starting points."
 msgstr "Un dato valore alfa agisce più rapidamente nel tempo a 80 SPS perché viene applicato più spesso. Regola i due valori alfa in modo indipendente per la frequenza di campionamento installata. Cambiare la frequenza di campionamento reimposta entrambi i valori a 0.80 a 10 SPS o 0.40 a 80 SPS come punti di partenza sensati."
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "A key is saved. Type a new one to replace it."
+msgstr ""
+
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Access Point Password"
 msgstr "Password dell'access point"
@@ -368,6 +372,10 @@ msgstr "I frame di animazione non sono supportati in questo ambiente."
 #: src/pages/ShotAnalyzer/components/shotChart/controls/compareControls.jsx
 msgid "Annotations"
 msgstr "Annotazioni"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "API key"
+msgstr ""
 
 #: src/app/AppSettings.jsx
 #: src/components/Navigation.jsx
@@ -818,6 +826,10 @@ msgstr "Attenzione: acqua calda in pressione"
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "celsius"
 msgstr "celsius"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Celsius"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/components/shotChart/single/SingleShotMetricPreview.jsx
 msgid "Chart & Metrics"
@@ -1768,6 +1780,10 @@ msgstr "Attiva Smart Grind"
 msgid "Enable standby display"
 msgstr "Attiva display in standby"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Enable Weather"
+msgstr ""
+
 #: src/components/MachineProfileControl.jsx
 msgid "Enabled"
 msgstr "Attivato"
@@ -2010,6 +2026,10 @@ msgstr "V"
 #: src/components/PumpFlowCalibration/ResultsPanel.jsx
 msgid "factor"
 msgstr "fattore"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Fahrenheit"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/services/LibraryService.js
 msgid "Failed to load shot {idStr}: HTTP {status}"
@@ -2756,6 +2776,10 @@ msgstr "Archivio locale del browser (WEB)"
 msgid "Local browser time is used."
 msgstr "Viene usata l'ora locale del browser."
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Location"
+msgstr ""
+
 #: src/pages/ShotHistory/index.jsx
 msgid "Longest Duration"
 msgstr "Durata più lunga"
@@ -3481,6 +3505,10 @@ msgstr "Apri l'app Casa sul tuo dispositivo iOS, seleziona Aggiungi accessorio e
 #: src/pages/ShotAnalyzer/components/EmptyState.jsx
 msgid "Opens imported external shots and profiles temporarily without saving them to the browser library."
 msgstr "Apre temporaneamente shot e profili esterni importati senza salvarli nella libreria del browser."
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "OpenWeather API Key"
+msgstr ""
 
 #: src/pages/ProfileEdit/ProfileMainInformation.jsx
 msgid "Optional description for this profile"
@@ -5097,6 +5125,10 @@ msgstr "Vengono mostrate fino a 100 estrazioni più recenti. Affina con i filtri
 msgid "Shown when the scale briefly loses connection during the brew. In this case, weight is ignored for stop detection for that brew, even if the scale reconnects later."
 msgstr "Mostrato quando la bilancia perde brevemente la connessione durante l'erogazione. In questo caso il peso viene ignorato per il rilevamento dell'arresto di quell'erogazione, anche se la bilancia si riconnette in seguito."
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Shows the current weather from OpenWeather below the clock on the standby screen. A free API key is available at openweathermap.org; new keys can take up to 2 hours to activate. Enabling or disabling the plugin needs a restart."
+msgstr ""
+
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Shuts off the process ahead of time based on the flow rate to account for any dripping or delays in the control."
 msgstr "Interrompe il processo in anticipo in base alla portata, per compensare gocciolamenti o ritardi nel controllo."
@@ -6139,6 +6171,10 @@ msgstr "Valore tra virgolette non chiuso."
 msgid "Unfavorite"
 msgstr "Rimuovi dai preferiti"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Units"
+msgstr ""
+
 #: src/components/PumpFlowCalibration/usePumpFlowCalibration.js
 msgid "unknown"
 msgstr "sconosciuto"
@@ -6576,6 +6612,10 @@ msgstr "Serbatoio dell'acqua quasi vuoto"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Debole"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Weather Plugin"
+msgstr ""
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

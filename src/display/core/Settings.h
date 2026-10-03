@@ -310,6 +310,10 @@ class Settings {
     bool isMahlkonigRealStatus() const { return mahlkonigRealStatus.get(); }
     int getSmartGrindMode() const { return smartGrindMode.get(); }
     String getSmartGrindIp() const { return smartGrindIp.get(); }
+    bool isWeatherActive() const { return weatherActive.get(); }
+    String getWeatherApiKey() const { return weatherApiKey.get(); }
+    String getWeatherLocation() const { return weatherLocation.get(); }
+    int getWeatherUnits() const { return weatherUnits.get(); }
     bool isHomeAssistant() const { return homeAssistant.get(); }
     String getHomeAssistantIP() const { return homeAssistantIP.get(); }
     String getHomeAssistantUser() const { return homeAssistantUser.get(); }
@@ -437,6 +441,10 @@ class Settings {
     void setMahlkonigRealStatus(bool mahlkonig_real_status);
     void setSmartGrindIp(String smart_grind_ip);
     void setSmartGrindMode(int smart_grind_mode);
+    void setWeatherActive(bool weather_active);
+    void setWeatherApiKey(const String &weather_api_key);
+    void setWeatherLocation(const String &weather_location);
+    void setWeatherUnits(int weather_units);
     void setHomeAssistant(bool homeAssistant);
     void setHomeAssistantUser(const String &homeAssistantUser);
     void setHomeAssistantPassword(const String &homeAssistantPassword);
@@ -597,6 +605,10 @@ class Settings {
     Property<bool> mahlkonigActive{registry, "mk_a", false};
     Property<String> mahlkonigRecipeProfiles{registry, "mk_rp", ""}; // profile id per grinder recipe slot, "r1,r2,..."
     Property<bool> mahlkonigRealStatus{registry, "mk_rs", true}; // whether to return the actual machine status or always ready
+    Property<bool> weatherActive{registry, "wx_a", false};
+    Property<String> weatherApiKey{registry, "wx_k", ""};
+    Property<String> weatherLocation{registry, "wx_l", ""};
+    Property<int> weatherUnits{registry, "wx_u", 0}; // 0 = metric (°C), 1 = imperial (°F)
     Property<bool> homeAssistant{registry, "ha_a", false};
     Property<String> homeAssistantUser{registry, "ha_u", ""};
     Property<String> homeAssistantPassword{registry, "ha_pw", ""};

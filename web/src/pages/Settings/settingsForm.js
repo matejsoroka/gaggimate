@@ -8,6 +8,7 @@ export const CHECKBOX_KEYS = [
   'homekit',
   'boilerFillActive',
   'smartGrindActive',
+  'weatherActive',
   'smartDoseActive',
   'smartDoseAutomagic',
   'dosingCupEnabled',
