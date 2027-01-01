@@ -310,6 +310,9 @@ class Settings {
     bool isMahlkonigRealStatus() const { return mahlkonigRealStatus.get(); }
     int getSmartGrindMode() const { return smartGrindMode.get(); }
     String getSmartGrindIp() const { return smartGrindIp.get(); }
+    bool isShotPlanActive() const { return shotPlanActive.get(); }
+    float getShotPlanRatio() const { return shotPlanRatio.get(); }
+    String getShotPlanRatios() const { return shotPlanRatios.get(); }
     bool isWeatherActive() const { return weatherActive.get(); }
     String getWeatherApiKey() const { return weatherApiKey.get(); }
     String getWeatherLocation() const { return weatherLocation.get(); }
@@ -441,6 +444,9 @@ class Settings {
     void setMahlkonigRealStatus(bool mahlkonig_real_status);
     void setSmartGrindIp(String smart_grind_ip);
     void setSmartGrindMode(int smart_grind_mode);
+    void setShotPlanActive(bool shot_plan_active);
+    void setShotPlanRatio(float ratio);
+    void setShotPlanRatios(const String &ratios);
     void setWeatherActive(bool weather_active);
     void setWeatherApiKey(const String &weather_api_key);
     void setWeatherLocation(const String &weather_location);
@@ -605,6 +611,9 @@ class Settings {
     Property<bool> mahlkonigActive{registry, "mk_a", false};
     Property<String> mahlkonigRecipeProfiles{registry, "mk_rp", ""}; // profile id per grinder recipe slot, "r1,r2,..."
     Property<bool> mahlkonigRealStatus{registry, "mk_rs", true}; // whether to return the actual machine status or always ready
+    Property<bool> shotPlanActive{registry, "sp_a", true};       // weigh the dose before a shot started on the display
+    Property<float> shotPlanRatio{registry, "sp_r", 2.0f};
+    Property<String> shotPlanRatios{registry, "sp_pr", ""}; // remembered per profile, "id=ratio,..."
     Property<bool> weatherActive{registry, "wx_a", false};
     Property<String> weatherApiKey{registry, "wx_k", ""};
     Property<String> weatherLocation{registry, "wx_l", ""};

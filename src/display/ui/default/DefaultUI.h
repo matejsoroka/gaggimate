@@ -9,6 +9,7 @@
 #include <display/models/profile.h>
 #include <display/ui/default/eez/screens.h>
 #include <display/ui/default/eez/structs.h>
+#include <display/ui/utils/shot_plan_view.h>
 #include <mutex>
 
 class Controller;
@@ -193,6 +194,8 @@ class DefaultUI {
     String imageShownId;
     String getErrorMessage();
     void updateWeatherLabel();
+    void updateShotPlan();
+    static void onShotPlanAction(ShotPlanAction action);
 
     void adjustDials(lv_obj_t *dials);
     void adjustTarget(lv_obj_t *obj, double percentage, double start, double range) const;
@@ -265,6 +268,8 @@ class DefaultUI {
 
     // Standby brightness control
     unsigned long standbyEnterTime = 0;
+
+    ShotPlanView shotPlanView;
 
     // Weather label on the standby screen (text is set from the WeatherPlugin task, drawn by the UI task)
     std::mutex weatherMutex;

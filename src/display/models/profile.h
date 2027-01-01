@@ -291,6 +291,43 @@ struct Profile {
         }
     }
 
+    // Brews `out` grams from `doseIn` grams: scales the weight targets of the brew phases so that the last one is `out`.
+    // Used on the copy a shot runs with; preinfusion targets keep their meaning.
+    void applyShotPlan(float doseIn, float out) {
+        dose = doseIn;
+        const auto isWeight = [](const Target &target) {
+            return target.value > 0.0f &&
+                   (target.type == TargetType::TARGET_TYPE_VOLUMETRIC || target.type == TargetType::TARGET_TYPE_RATIO);
+        };
+        const auto grams = [doseIn](const Target &target) {
+            return target.type == TargetType::TARGET_TYPE_RATIO ? target.value * doseIn : target.value;
+        };
+        Phase *lastBrew = nullptr;
+        float last = 0.0f;
+        for (auto &phase : phases) {
+            if (phase.phase != PhaseType::PHASE_TYPE_BREW)
+                continue;
+            lastBrew = &phase;
+            for (const auto &target : phase.targets) {
+                if (isWeight(target))
+                    last = grams(target);
+            }
+        }
+        if (last > 0.0f) {
+            for (auto &phase : phases) {
+                if (phase.phase != PhaseType::PHASE_TYPE_BREW)
+                    continue;
+                for (auto &target : phase.targets) {
+                    if (isWeight(target))
+                        target = Target{TargetType::TARGET_TYPE_VOLUMETRIC, target.operator_, grams(target) * out / last};
+                }
+            }
+        } else if (lastBrew != nullptr) {
+            lastBrew->targets.push_back(Target{TargetType::TARGET_TYPE_VOLUMETRIC, TargetOperator::GTE, out});
+            type = "pro"; // a "standard" phase with a weight target would lose its time limit
+        }
+    }
+
     void removeVolumetricTarget() {
         for (auto &phase : phases) {
             if (phase.hasVolumetricTarget()) {

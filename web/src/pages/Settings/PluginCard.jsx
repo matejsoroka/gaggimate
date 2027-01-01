@@ -545,6 +545,51 @@ export function PluginCard({
       <div className='bg-base-200 rounded-lg p-4'>
         <div className='flex items-center justify-between'>
           <span className='text-xl font-medium'>
+            <Trans>Weigh before brewing</Trans>
+          </span>
+          <input
+            id='shotPlanActive'
+            name='shotPlanActive'
+            value='shotPlanActive'
+            type='checkbox'
+            className='toggle toggle-primary'
+            checked={!!formData.shotPlanActive}
+            onChange={onChange('shotPlanActive')}
+            aria-label={t`Enable Weigh before brewing`}
+          />
+        </div>
+        {formData.shotPlanActive && (
+          <div className='border-base-300 mt-4 space-y-4 border-t pt-4'>
+            <p className='text-sm opacity-70'>
+              <Trans>
+                Start on the display first weighs the coffee on the Bluetooth scale, then shows the
+                expected weight of the shot so you can adjust it. A ratio changed there is remembered
+                for that profile.
+              </Trans>
+            </p>
+            <div className='form-control'>
+              <label htmlFor='shotPlanRatio' className='mb-2 block text-sm font-medium'>
+                <Trans>Default ratio (grams out per gram of coffee)</Trans>
+              </label>
+              <input
+                id='shotPlanRatio'
+                name='shotPlanRatio'
+                type='number'
+                min='1'
+                max='5'
+                step='0.1'
+                className='input input-bordered w-full'
+                value={formData.shotPlanRatio}
+                onChange={onChange('shotPlanRatio')}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className='bg-base-200 rounded-lg p-4'>
+        <div className='flex items-center justify-between'>
+          <span className='text-xl font-medium'>
             <Trans>Weather Plugin</Trans>
           </span>
           <input

@@ -1380,6 +1380,10 @@ msgctxt "profile"
 msgid "Default"
 msgstr "Padrão"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Default ratio (grams out per gram of coffee)"
+msgstr ""
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Default Steam Temperature"
 msgstr "Temperatura padrão do vapor"
@@ -1790,6 +1794,10 @@ msgstr "Ativar tela de standby"
 
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Weather"
+msgstr ""
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Enable Weigh before brewing"
 msgstr ""
 
 #: src/components/MachineProfileControl.jsx
@@ -5342,6 +5350,10 @@ msgstr "Iniciar a partir do setpoint anterior"
 msgid "Start heating test"
 msgstr "Iniciar teste de aquecimento"
 
+#: src/pages/Settings/PluginCard.jsx
+msgid "Start on the display first weighs the coffee on the Bluetooth scale, then shows the expected weight of the shot so you can adjust it. A ratio changed there is remembered for that profile."
+msgstr ""
+
 #: src/pages/ShotAnalyzer/components/EmptyState.jsx
 msgid "Start or end compare mode."
 msgstr "Iniciar ou encerrar o modo de comparação."
@@ -6687,6 +6699,10 @@ msgstr "Semana: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "semanas"
+
+#: src/pages/Settings/PluginCard.jsx
+msgid "Weigh before brewing"
+msgstr ""
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

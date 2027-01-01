@@ -3,6 +3,7 @@
 #include <display/core/Controller.h>
 #include <display/core/Event.h>
 #include <display/plugins/BLEScalePlugin.h>
+#include <display/plugins/ShotPlanPlugin.h>
 #include <display/plugins/WebSocketHandler.h>
 #include <display/util/PsramAllocator.h>
 
@@ -64,14 +65,14 @@ bool SmartDosePlugin::healthy(bool hardware) const {
     return hardware ? controller->isHardwareScaleHealthy() : controller->isBluetoothScaleHealthy();
 }
 bool SmartDosePlugin::canAdjustDose() const {
-    return controller && controller->getSettings().isSmartDoseActive() && controller->getMode() == MODE_BREW &&
-           !controller->isActive() && !controller->isUpdating() && !controller->isAutotuning() &&
-           !controller->getProfileManager()->getSelectedProfile().utility;
+    return controller && controller->getSettings().isSmartDoseActive() && !ShotPlanner.isOpen() &&
+           controller->getMode() == MODE_BREW && !controller->isActive() && !controller->isUpdating() &&
+           !controller->isAutotuning() && !controller->getProfileManager()->getSelectedProfile().utility;
 }
 bool SmartDosePlugin::canCalibrate() const {
-    return controller && controller->getSettings().isSmartDoseActive() && controller->getMode() == MODE_BREW &&
-           !controller->isActive() && !controller->isUpdating() && !controller->isAutotuning() &&
-           !controller->getSettings().isSmartDoseAutomagic();
+    return controller && controller->getSettings().isSmartDoseActive() && !ShotPlanner.isOpen() &&
+           controller->getMode() == MODE_BREW && !controller->isActive() && !controller->isUpdating() &&
+           !controller->isAutotuning() && !controller->getSettings().isSmartDoseAutomagic();
 }
 bool SmartDosePlugin::skipDisabled() {
     if (!controller)

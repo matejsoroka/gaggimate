@@ -5,6 +5,7 @@
 #include <Arduino.h>
 #include <display/main.h>
 #include <display/plugins/BLEScalePlugin.h>
+#include <display/plugins/ShotPlanPlugin.h>
 #include <display/plugins/SmartDosePlugin.h>
 
 void action_on_wakeup(lv_event_t *e) {
@@ -53,7 +54,11 @@ void action_on_grind_screen(lv_event_t *e) {
     controller.deactivate();
 };
 
-void action_on_brew_start(lv_event_t *e) { controller.activate(); }; // SHORT_CLICKED in EEZ: never fires after a long press
+// SHORT_CLICKED in EEZ: never fires after a long press
+void action_on_brew_start(lv_event_t *e) {
+    if (!ShotPlanner.open()) // weigh and plan first, unless this shot does not use that
+        controller.activate();
+}
 
 void action_on_flush(lv_event_t *e) {
     controller.onFlush();

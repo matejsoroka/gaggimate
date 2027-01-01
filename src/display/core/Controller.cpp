@@ -21,6 +21,7 @@
 #include <display/plugins/LedControlPlugin.h>
 #include <display/plugins/SetupWizardPlugin.h>
 #include <display/plugins/ShotHistoryPlugin.h>
+#include <display/plugins/ShotPlanPlugin.h>
 #include <display/plugins/SmartDosePlugin.h>
 #include <display/plugins/SmartGrindPlugin.h>
 #include <display/plugins/WebUIPlugin.h>
@@ -130,6 +131,7 @@ void Controller::setup() {
     if (settings.isSmartDoseActive()) {
         pluginManager->registerPlugin(&SmartDose);
     }
+    pluginManager->registerPlugin(&ShotPlanner);
     pluginManager->registerPlugin(new LedControlPlugin());
     pluginManager->registerPlugin(new AutoWakeupPlugin());
     pluginManager->registerPlugin(new CleaningSchedulePlugin());
@@ -1310,6 +1312,10 @@ void Controller::activate(bool ignoreWarnings) {
         pluginManager->trigger("controller:brew:confirm");
         return;
     }
+    // A weighed dose and planned weight only change the copy this shot runs with. Read before the tares below.
+    Profile brewProfile = profileManager->getSelectedProfile();
+    if (mode == MODE_BREW)
+        ShotPlanner.apply(brewProfile);
     clear();
     comms.tare();
     currentWaterPumped = 0.0f;
@@ -1326,11 +1332,9 @@ void Controller::activate(bool ignoreWarnings) {
     }
     switch (mode) {
     case MODE_BREW:
-        startProcess(new BrewProcess(profileManager->getSelectedProfile(),
-                                     profileManager->getSelectedProfile().isVolumetric() && isVolumetricAvailable()
-                                         ? ProcessTarget::VOLUMETRIC
-                                         : ProcessTarget::TIME,
-                                     settings.getBrewDelay()));
+        startProcess(new BrewProcess(
+            brewProfile, brewProfile.isVolumetric() && isVolumetricAvailable() ? ProcessTarget::VOLUMETRIC : ProcessTarget::TIME,
+            settings.getBrewDelay()));
         break;
     case MODE_STEAM:
         startProcess(new SteamProcess(STEAM_SAFETY_DURATION_MS, settings.getSteamPumpPercentage()));

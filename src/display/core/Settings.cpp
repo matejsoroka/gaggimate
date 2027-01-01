@@ -278,6 +278,15 @@ void Settings::setSmartGrindIp(String smart_grind_ip) { smartGrindIp.set(smart_g
 
 void Settings::setSmartGrindMode(int smart_grind_mode) { smartGrindMode.set(smart_grind_mode); }
 
+void Settings::setShotPlanActive(bool shot_plan_active) { shotPlanActive.set(shot_plan_active); }
+
+void Settings::setShotPlanRatio(float ratio) {
+    if (ratio >= 1.0f && ratio <= 5.0f)
+        shotPlanRatio.set(ratio);
+}
+
+void Settings::setShotPlanRatios(const String &ratios) { shotPlanRatios.set(ratios); }
+
 void Settings::setWeatherActive(bool weather_active) { weatherActive.set(weather_active); }
 
 void Settings::setWeatherApiKey(const String &weather_api_key) { weatherApiKey.set(weather_api_key); }

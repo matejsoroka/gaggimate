@@ -436,6 +436,7 @@ void DefaultUI::loop() {
     }
 
     ui_tick();
+    updateShotPlan();
     // EEZ owns visibility. Pulse only the selected Automagic icon while not ready.
     // Restore every other icon so a state change cannot leave it dimmed.
     static uint32_t lastDoseBlinkUpdate = 0;
@@ -988,6 +989,48 @@ void DefaultUI::updateBoiler() {
     boiler.target_pressure(controller->getTargetPressure());
     boiler.max_temperature(160.0f);
     boiler.max_pressure(settings.getPressureScaling());
+}
+
+void DefaultUI::onShotPlanAction(ShotPlanAction action) {
+    switch (action) {
+    case ShotPlanAction::Cancel:
+        ShotPlanner.close();
+        break;
+    case ShotPlanAction::Zero:
+        ShotPlanner.zero();
+        break;
+    case ShotPlanAction::Skip:
+        ShotPlanner.close();
+        ::controller.activate();
+        break;
+    case ShotPlanAction::Next:
+        ShotPlanner.next();
+        break;
+    case ShotPlanAction::Back:
+        ShotPlanner.back();
+        break;
+    case ShotPlanAction::Less:
+        ShotPlanner.adjust(-1);
+        break;
+    case ShotPlanAction::More:
+        ShotPlanner.adjust(1);
+        break;
+    case ShotPlanAction::Brew:
+        ::controller.activate(); // closes the plan once the shot runs; a warning keeps it open behind its confirmation
+        break;
+    }
+}
+
+// The overlay lives on the brew screen; leaving that screen ends the flow. Runs on every pass so the weight is live.
+void DefaultUI::updateShotPlan() {
+    const auto state = ShotPlanner.view();
+    const bool open = state.step != ShotPlanPlugin::Step::CLOSED;
+    if (open && currentScreen != SCREEN_ID_BREW_SCREEN && targetScreen != SCREEN_ID_BREW_SCREEN) {
+        ShotPlanner.close();
+        return;
+    }
+    const int theme = static_cast<int>(eez_flow_get_selected_theme_index());
+    shotPlanView.update(objects.brew_screen, state, open && !brewConfirmVisible, theme_colors[theme], onShotPlanAction);
 }
 
 // Draws the weather text below the clock on the standby screen. Runs on the UI task only. The label is created at
