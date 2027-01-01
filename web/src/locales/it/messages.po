@@ -844,6 +844,10 @@ msgstr "Prima il grafico"
 msgid "Check the connection to your machine and try again."
 msgstr "Controlla la connessione alla macchina e riprova."
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Choose a {fileName} file. Your profiles and shot history are kept. Do not switch the machine off during the update."
+msgstr ""
+
 #: src/app/ConnectionGate.jsx
 msgid "Choose another machine"
 msgstr "Scegli un'altra macchina"
@@ -2572,6 +2576,22 @@ msgstr "INCOMPLETO"
 #: src/pages/Home/utils.js
 msgid "Infusion"
 msgstr "Infusione"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install display firmware from a file"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installed. The display is restarting, this page reloads by itself."
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installing: {progress}%"
+msgstr ""
 
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgctxt "ramp style"
@@ -5858,6 +5878,10 @@ msgstr "Il grafico non viene mostrato per i profili di utilità"
 msgid "The configured or inferred scale delay is unusually high. Review the scale-delay setting before relying on predictive weight stops."
 msgstr "Il ritardo della bilancia configurato o dedotto è insolitamente alto. Controlla l'impostazione del ritardo bilancia prima di affidarti agli arresti predittivi a peso."
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The connection to the display was lost"
+msgstr ""
+
 #: src/pages/SetupWizard/TestStep.jsx
 msgid "The controller is not connected yet."
 msgstr "Il controller non è ancora connesso."
@@ -5881,6 +5905,10 @@ msgstr "Il file non contiene un oggetto settings."
 #: src/pages/Settings/PatchNotes.jsx
 msgid "The firmware version is not known yet"
 msgstr "La versione del firmware non è ancora nota"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The firmware was not installed: {error}"
+msgstr ""
 
 #: src/pages/Home/BrewConfirmModal.jsx
 msgid "The following warnings are currently active:"

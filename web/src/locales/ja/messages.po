@@ -840,6 +840,10 @@ msgstr "チャート優先"
 msgid "Check the connection to your machine and try again."
 msgstr "マシンとの接続を確認して、もう一度お試しください。"
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Choose a {fileName} file. Your profiles and shot history are kept. Do not switch the machine off during the update."
+msgstr ""
+
 #: src/app/ConnectionGate.jsx
 msgid "Choose another machine"
 msgstr "別のマシンを選択"
@@ -2568,6 +2572,22 @@ msgstr "未完了"
 #: src/pages/Home/utils.js
 msgid "Infusion"
 msgstr "インフュージョン"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install display firmware from a file"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installed. The display is restarting, this page reloads by itself."
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installing: {progress}%"
+msgstr ""
 
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgctxt "ramp style"
@@ -5854,6 +5874,10 @@ msgstr "ユーティリティプロファイルではチャートは表示され
 msgid "The configured or inferred scale delay is unusually high. Review the scale-delay setting before relying on predictive weight stops."
 msgstr "設定または推定されたスケール遅延が異常に大きくなっています。予測重量停止を使う前にスケール遅延の設定を確認してください。"
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The connection to the display was lost"
+msgstr ""
+
 #: src/pages/SetupWizard/TestStep.jsx
 msgid "The controller is not connected yet."
 msgstr "コントローラーはまだ接続されていません。"
@@ -5877,6 +5901,10 @@ msgstr "ファイルに設定オブジェクトが含まれていません。"
 #: src/pages/Settings/PatchNotes.jsx
 msgid "The firmware version is not known yet"
 msgstr "ファームウェアのバージョンはまだ不明です"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The firmware was not installed: {error}"
+msgstr ""
 
 #: src/pages/Home/BrewConfirmModal.jsx
 msgid "The following warnings are currently active:"

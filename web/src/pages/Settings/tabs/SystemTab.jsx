@@ -9,6 +9,8 @@ import { faCaretRight } from '@fortawesome/free-solid-svg-icons/faCaretRight';
 import { Spinner } from '../../../components/Spinner.jsx';
 import Section from '../../../components/Card.jsx';
 import { PatchNotes } from '../PatchNotes.jsx';
+import { FirmwareUpload } from '../FirmwareUpload.jsx';
+import { isApp } from '../../../app/platform.js';
 
 const imageUrlToBase64 = async blob => {
   return new Promise((onSuccess, onError) => {
@@ -534,6 +536,12 @@ export function SystemTab() {
             </button>
           </div>
         </div>
+
+        {!isApp && (
+          <FirmwareUpload
+            fileName={headless ? 'display-headless-firmware.bin' : 'display-firmware.bin'}
+          />
+        )}
 
         <div className='alert alert-warning mt-6'>
           <span>

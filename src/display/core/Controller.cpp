@@ -28,6 +28,7 @@
 #include <display/util/FsUtil.h>
 #ifndef GAGGIMATE_SIM // network/BLE plugins are device-only
 #include <display/plugins/BLEScalePlugin.h>
+#include <display/plugins/FirmwareUploadPlugin.h>
 #include <display/plugins/HomekitPlugin.h>
 #include <display/plugins/ImprovPlugin.h>
 #include <display/plugins/MQTTPlugin.h>
@@ -111,6 +112,9 @@ void Controller::setup() {
     }
 #endif
     pluginManager->registerPlugin(new WebUIPlugin());
+#ifndef GAGGIMATE_SIM // flashing is device-only
+    pluginManager->registerPlugin(new FirmwareUploadPlugin());
+#endif
     if (settings.isMahlkonigActive()) {
         pluginManager->registerPlugin(new MahlkonigPlugin());
     }

@@ -840,6 +840,10 @@ msgstr "图表优先"
 msgid "Check the connection to your machine and try again."
 msgstr "请检查与咖啡机的连接，然后重试。"
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Choose a {fileName} file. Your profiles and shot history are kept. Do not switch the machine off during the update."
+msgstr ""
+
 #: src/app/ConnectionGate.jsx
 msgid "Choose another machine"
 msgstr "选择其他咖啡机"
@@ -2568,6 +2572,22 @@ msgstr "未完成"
 #: src/pages/Home/utils.js
 msgid "Infusion"
 msgstr "浸润"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install display firmware from a file"
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installed. The display is restarting, this page reloads by itself."
+msgstr ""
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installing: {progress}%"
+msgstr ""
 
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgctxt "ramp style"
@@ -5854,6 +5874,10 @@ msgstr "工具曲线不显示图表"
 msgid "The configured or inferred scale delay is unusually high. Review the scale-delay setting before relying on predictive weight stops."
 msgstr "已配置或推算的秤延迟异常偏高。在依赖预测重量停止之前，请检查秤延迟设置。"
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The connection to the display was lost"
+msgstr ""
+
 #: src/pages/SetupWizard/TestStep.jsx
 msgid "The controller is not connected yet."
 msgstr "控制器尚未连接。"
@@ -5877,6 +5901,10 @@ msgstr "文件中不包含设置对象。"
 #: src/pages/Settings/PatchNotes.jsx
 msgid "The firmware version is not known yet"
 msgstr "固件版本尚未确定"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The firmware was not installed: {error}"
+msgstr ""
 
 #: src/pages/Home/BrewConfirmModal.jsx
 msgid "The following warnings are currently active:"

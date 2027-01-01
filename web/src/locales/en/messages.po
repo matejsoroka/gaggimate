@@ -840,6 +840,10 @@ msgstr "Chart First"
 msgid "Check the connection to your machine and try again."
 msgstr "Check the connection to your machine and try again."
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Choose a {fileName} file. Your profiles and shot history are kept. Do not switch the machine off during the update."
+msgstr "Choose a {fileName} file. Your profiles and shot history are kept. Do not switch the machine off during the update."
+
 #: src/app/ConnectionGate.jsx
 msgid "Choose another machine"
 msgstr "Choose another machine"
@@ -2568,6 +2572,22 @@ msgstr "INCOMPLETE"
 #: src/pages/Home/utils.js
 msgid "Infusion"
 msgstr "Infusion"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install"
+msgstr "Install"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Install display firmware from a file"
+msgstr "Install display firmware from a file"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installed. The display is restarting, this page reloads by itself."
+msgstr "Installed. The display is restarting, this page reloads by itself."
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "Installing: {progress}%"
+msgstr "Installing: {progress}%"
 
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgctxt "ramp style"
@@ -5854,6 +5874,10 @@ msgstr "The chart is not shown for utility profiles"
 msgid "The configured or inferred scale delay is unusually high. Review the scale-delay setting before relying on predictive weight stops."
 msgstr "The configured or inferred scale delay is unusually high. Review the scale-delay setting before relying on predictive weight stops."
 
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The connection to the display was lost"
+msgstr "The connection to the display was lost"
+
 #: src/pages/SetupWizard/TestStep.jsx
 msgid "The controller is not connected yet."
 msgstr "The controller is not connected yet."
@@ -5877,6 +5901,10 @@ msgstr "The file does not contain a settings object."
 #: src/pages/Settings/PatchNotes.jsx
 msgid "The firmware version is not known yet"
 msgstr "The firmware version is not known yet"
+
+#: src/pages/Settings/FirmwareUpload.jsx
+msgid "The firmware was not installed: {error}"
+msgstr "The firmware was not installed: {error}"
 
 #: src/pages/Home/BrewConfirmModal.jsx
 msgid "The following warnings are currently active:"
