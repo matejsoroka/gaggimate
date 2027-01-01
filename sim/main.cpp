@@ -3,8 +3,8 @@
 // macOS), driving the firmware's loop methods directly since the FreeRTOS tasks
 // are no-ops in the simulator.
 #include "ESPAsyncWebServer.h"
-#include "SdlDriver.h"
 #include "Script.h"
+#include "SdlDriver.h"
 #include <Arduino.h>
 #include <cmath>
 #include <cstdlib>
@@ -20,7 +20,7 @@ int main(int argc, char **argv) {
     // Optional: `--screenshot <path> [delayMs]` renders for a bit, saves a BMP, exits.
     const char *shotPath = nullptr;
     unsigned long shotDelayMs = 4000;
-    SimScript script; // `--script`: timed taps, keys and screenshots, see Script.h
+    SimScript script;    // `--script`: timed taps, keys and screenshots, see Script.h
     bool apMode = false; // `--ap`: no Wi-Fi credentials, so setupWifi() falls back to the access point
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--ap") == 0)
