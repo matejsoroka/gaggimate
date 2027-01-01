@@ -34,7 +34,8 @@ semver_t from_string(const string &version) {
     auto split_at = numbers.at(2).find('-');
     if (split_at != string::npos) {
         patch = atoi(numbers.at(2).substr(0, split_at).c_str());
-        auto prerelease = numbers.at(2).substr(split_at + 1);
+        // Everything after the dash, dots included: "custom.2" must not compare equal to "custom.1".
+        auto prerelease = version.substr(version.find('-') + 1);
         prerelease_ptr = strdup(prerelease.c_str()); // freed by semver_free
     } else {
         patch = atoi(numbers.at(2).c_str());
