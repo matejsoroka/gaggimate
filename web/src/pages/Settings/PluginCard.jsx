@@ -563,8 +563,8 @@ export function PluginCard({
             <p className='text-sm opacity-70'>
               <Trans>
                 Start on the display first weighs the coffee on the Bluetooth scale, then shows the
-                expected weight of the shot so you can adjust it. A ratio changed there is remembered
-                for that profile.
+                expected weight of the shot and the grinder setting so you can adjust them. A ratio
+                changed there is remembered for that profile, and both are saved with the shot.
               </Trans>
             </p>
             <div className='form-control'>

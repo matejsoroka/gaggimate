@@ -52,7 +52,8 @@ void ShotPlanView::onEvent(lv_event_t *e) {
         if (view->buttons[i] != target)
             continue;
         const auto action = static_cast<ShotPlanAction>(i);
-        const bool repeats = action == ShotPlanAction::Less || action == ShotPlanAction::More;
+        const bool repeats = action == ShotPlanAction::Less || action == ShotPlanAction::More ||
+                             action == ShotPlanAction::GrindLess || action == ShotPlanAction::GrindMore;
         // A slow press still counts for the normal buttons; plus and minus keep counting while held.
         if (repeats ? code == LV_EVENT_SHORT_CLICKED || code == LV_EVENT_LONG_PRESSED_REPEAT : code == LV_EVENT_CLICKED)
             view->callback(action);
@@ -99,15 +100,19 @@ void ShotPlanView::create(lv_obj_t *screen, ShotPlanCallback onAction) {
     button(weighPage, ShotPlanAction::Skip, "Skip", &lv_font_montserrat_20, 66, 144, 120, 52);
 
     planPage = page(root);
-    dose = label(planPage, &lv_font_montserrat_24, -160);
-    lv_label_set_text(label(planPage, &lv_font_montserrat_20, -104), "Coffee out");
-    out = label(planPage, &lv_font_montserrat_48, -54);
-    ratio = label(planPage, &lv_font_montserrat_20, -4);
-    lv_obj_set_width(ratio, 230);
-    button(planPage, ShotPlanAction::Less, LV_SYMBOL_MINUS, &lv_font_montserrat_34, -166, -50, 88, 88);
-    button(planPage, ShotPlanAction::More, LV_SYMBOL_PLUS, &lv_font_montserrat_34, 166, -50, 88, 88);
-    button(planPage, ShotPlanAction::Brew, "Brew", &lv_font_montserrat_34, 0, 78, 240, 76);
-    button(planPage, ShotPlanAction::Back, "Back", &lv_font_montserrat_20, 0, 158, 120, 52);
+    dose = label(planPage, &lv_font_montserrat_24, -190);
+    lv_label_set_text(label(planPage, &lv_font_montserrat_20, -148), "Coffee out");
+    out = label(planPage, &lv_font_montserrat_48, -106);
+    ratio = label(planPage, &lv_font_montserrat_20, -62);
+    lv_obj_set_width(ratio, 220);
+    button(planPage, ShotPlanAction::Less, LV_SYMBOL_MINUS, &lv_font_montserrat_34, -154, -100, 80, 80);
+    button(planPage, ShotPlanAction::More, LV_SYMBOL_PLUS, &lv_font_montserrat_34, 154, -100, 80, 80);
+    lv_label_set_text(label(planPage, &lv_font_montserrat_20, -16), "Grinder");
+    grind = label(planPage, &lv_font_montserrat_48, 26);
+    button(planPage, ShotPlanAction::GrindLess, LV_SYMBOL_MINUS, &lv_font_montserrat_34, -154, 12, 80, 80);
+    button(planPage, ShotPlanAction::GrindMore, LV_SYMBOL_PLUS, &lv_font_montserrat_34, 154, 12, 80, 80);
+    button(planPage, ShotPlanAction::Brew, "Brew", &lv_font_montserrat_34, 0, 106, 240, 72);
+    button(planPage, ShotPlanAction::Back, "Back", &lv_font_montserrat_20, 0, 178, 120, 48);
 }
 
 void ShotPlanView::applyTheme(const uint32_t *theme) {
@@ -154,8 +159,10 @@ void ShotPlanView::update(lv_obj_t *screen, const ShotPlanPlugin::View &state, b
         if (state.connected)
             snprintf(text, sizeof(text), "Ratio 1 : %.1f", state.dose > 0 ? state.out / state.dose : 0);
         else
-            snprintf(text, sizeof(text), "Scale not connected, the shot will stop on time");
+            snprintf(text, sizeof(text), "No scale: timed shot");
         setText(ratio, text);
+        const std::string setting = shotplan::grindText(state.grind);
+        setText(grind, setting.empty() ? "--" : setting.c_str());
         return;
     }
 

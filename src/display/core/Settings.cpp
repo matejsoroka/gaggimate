@@ -287,6 +287,8 @@ void Settings::setShotPlanRatio(float ratio) {
 
 void Settings::setShotPlanRatios(const String &ratios) { shotPlanRatios.set(ratios); }
 
+void Settings::setShotPlanGrind(float grind) { shotPlanGrind.set(grind); }
+
 void Settings::setWeatherActive(bool weather_active) { weatherActive.set(weather_active); }
 
 void Settings::setWeatherApiKey(const String &weather_api_key) { weatherApiKey.set(weather_api_key); }

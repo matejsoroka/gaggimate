@@ -208,6 +208,18 @@ void test_ratios_are_remembered_per_profile() {
     TEST_ASSERT_EQUAL_FLOAT(39.4f, suggestOut(18.2f, findRatio(storeRatio("", "a", 39.4f / 18.2f, all), "a", 2)));
 }
 
+void test_grinder_setting() {
+    TEST_ASSERT_EQUAL_STRING("", grindText(0).c_str());
+    TEST_ASSERT_EQUAL_FLOAT(3, adjustGrind(0, -1)); // the first tap only makes it known
+    TEST_ASSERT_EQUAL_STRING("3", grindText(3).c_str());
+    TEST_ASSERT_EQUAL_STRING("2.75", grindText(adjustGrind(3, -1)).c_str());
+    TEST_ASSERT_EQUAL_STRING("2.5", grindText(adjustGrind(2.75f, -1)).c_str());
+    TEST_ASSERT_EQUAL_FLOAT(1, adjustGrind(1, -1));
+    TEST_ASSERT_EQUAL_FLOAT(5, adjustGrind(5, 1));
+    TEST_ASSERT_EQUAL_FLOAT(0, validGrind(NAN));
+    TEST_ASSERT_EQUAL_FLOAT(0, validGrind(7));
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_cup_is_tared_once_and_coffee_weighed);
@@ -224,5 +236,6 @@ int main() {
     RUN_TEST(test_pouring_never_counts_as_steady);
     RUN_TEST(test_plan_ratio_and_limits);
     RUN_TEST(test_ratios_are_remembered_per_profile);
+    RUN_TEST(test_grinder_setting);
     return UNITY_END();
 }

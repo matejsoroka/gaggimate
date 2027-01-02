@@ -196,6 +196,7 @@ struct Profile {
     bool utility = false;
     float temperature;
     float dose = 0;
+    float grind = 0; // grinder setting of a planned shot; only on the copy a shot runs with, never stored
     bool favorite = false;
     bool selected = false;
     std::vector<Phase> phases;

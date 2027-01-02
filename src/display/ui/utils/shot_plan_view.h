@@ -4,7 +4,7 @@
 #include <display/plugins/ShotPlanPlugin.h>
 #include <lvgl.h>
 
-enum class ShotPlanAction { Cancel, Zero, Skip, Next, Back, Less, More, Brew };
+enum class ShotPlanAction { Cancel, Zero, Skip, Next, Back, Less, More, GrindLess, GrindMore, Brew };
 using ShotPlanCallback = void (*)(ShotPlanAction action);
 
 // Full-screen overlay for the weigh -> plan -> brew flow. Created at runtime, so EEZ exports stay untouched.
@@ -25,7 +25,7 @@ class ShotPlanView {
     static void setEnabled(lv_obj_t *obj, bool enabled);
     static void onEvent(lv_event_t *e);
 
-    static constexpr int BUTTONS = 8;
+    static constexpr int BUTTONS = 10;
     lv_obj_t *parentScreen = nullptr;
     lv_obj_t *root = nullptr;
     lv_obj_t *weighPage = nullptr;
@@ -36,6 +36,7 @@ class ShotPlanView {
     lv_obj_t *dose = nullptr;
     lv_obj_t *out = nullptr;
     lv_obj_t *ratio = nullptr;
+    lv_obj_t *grind = nullptr;
     const uint32_t *currentTheme = nullptr;
     ShotPlanCallback callback = nullptr;
 };

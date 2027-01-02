@@ -5,6 +5,7 @@
 #include <cmath>
 #include <display/core/Controller.h>
 #include <display/core/ProfileManager.h>
+#include <display/core/ShotPlan.h>
 #include <display/core/process/BrewProcess.h>
 #include <display/core/utils.h>
 #include <display/models/shot_log_format.h>
@@ -294,14 +295,22 @@ void ShotHistoryPlugin::record() {
             controller->getSettings().setHistoryIndex(controller->getSettings().getHistoryIndex() + 1);
             cleanupHistory();
 
-            // Merge so notes saved during extended recording keep a user-entered dose
-            if (shotDose > 0.0f) {
+            // Merge so notes saved during extended recording keep a user-entered dose and grind setting
+            const std::string grindText = shotplan::grindText(shotGrind);
+            if (shotDose > 0.0f || !grindText.empty()) {
                 JsonDocument notes(&psramAllocator);
                 loadNotes(currentId, notes);
-                if (notes["doseIn"].isNull() || notes["doseIn"].as<String>().isEmpty()) {
+                const auto missing = [&notes](const char *key) {
+                    return notes[key].isNull() || notes[key].as<String>().isEmpty();
+                };
+                const bool addDose = shotDose > 0.0f && missing("doseIn");
+                const bool addGrind = !grindText.empty() && missing("grindSetting");
+                if (addDose)
                     notes["doseIn"] = String(shotDose, 1);
+                if (addGrind)
+                    notes["grindSetting"] = String(grindText.c_str());
+                if (addDose || addGrind)
                     saveNotes(currentId, notes);
-                }
             }
 
             // Always create a complete index entry via upsert.
@@ -382,6 +391,7 @@ void ShotHistoryPlugin::startRecording() {
     lastRecordedPhase = 0xFF;                                      // Invalid value to detect first phase
     finalExitReason = static_cast<uint8_t>(PhaseExitReason::NONE); // Reset shot-end reason
     shotDose = 0.0f;
+    shotGrind = 0.0f;
 }
 
 unsigned long ShotHistoryPlugin::getTime() {
@@ -404,6 +414,7 @@ void ShotHistoryPlugin::endRecording() {
                 brewProcess->processPhase == ProcessPhase::FINISHED ? brewProcess->lastExitReason : PhaseExitReason::ABORTED;
             finalExitReason = static_cast<uint8_t>(reason);
             shotDose = brewProcess->profile.dose; // process copy, unaffected by later temporary adjustments
+            shotGrind = brewProcess->profile.grind;
         }
     }
 

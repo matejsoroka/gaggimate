@@ -5351,7 +5351,7 @@ msgid "Start heating test"
 msgstr "Iniciar teste de aquecimento"
 
 #: src/pages/Settings/PluginCard.jsx
-msgid "Start on the display first weighs the coffee on the Bluetooth scale, then shows the expected weight of the shot so you can adjust it. A ratio changed there is remembered for that profile."
+msgid "Start on the display first weighs the coffee on the Bluetooth scale, then shows the expected weight of the shot and the grinder setting so you can adjust them. A ratio changed there is remembered for that profile, and both are saved with the shot."
 msgstr ""
 
 #: src/pages/ShotAnalyzer/components/EmptyState.jsx

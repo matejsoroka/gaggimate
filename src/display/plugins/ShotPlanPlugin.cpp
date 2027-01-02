@@ -18,6 +18,7 @@ void ShotPlanPlugin::loop() {
     bool tare;
     String id;
     float newRatio;
+    float newGrind;
     {
         std::lock_guard<std::mutex> lock(mutex);
         tare = tarePending;
@@ -25,6 +26,8 @@ void ShotPlanPlugin::loop() {
         id = saveProfileId;
         newRatio = saveRatio;
         saveProfileId = "";
+        newGrind = saveGrind;
+        saveGrind = 0;
     }
     if (tare)
         BLEScales.tare();
@@ -35,8 +38,12 @@ void ShotPlanPlugin::loop() {
             shotplan::storeRatio(settings.getShotPlanRatios().c_str(), id.c_str(), newRatio,
                                  [profiles](const std::string &other) { return profiles->profileExists(other.c_str()); });
         settings.setShotPlanRatios(stored.c_str());
-        settings.save();
     }
+    const bool grindChanged = newGrind > 0 && newGrind != controller->getSettings().getShotPlanGrind();
+    if (grindChanged)
+        controller->getSettings().setShotPlanGrind(newGrind);
+    if (!id.isEmpty() || grindChanged)
+        controller->getSettings().save();
 }
 
 float ShotPlanPlugin::ratioFor(const String &id) const {
@@ -52,10 +59,12 @@ bool ShotPlanPlugin::open() {
     if (profile.utility || profile.phases.empty())
         return false;
     const float profileRatio = ratioFor(profile.id);
+    const float lastGrind = shotplan::validGrind(controller->getSettings().getShotPlanGrind());
     std::lock_guard<std::mutex> lock(mutex);
     weigher.reset();
     profileId = profile.id;
     ratio = profileRatio;
+    grind = lastGrind;
     dose = 0;
     out = 0;
     adjusted = false;
@@ -130,6 +139,13 @@ void ShotPlanPlugin::adjust(int grams) {
     adjusted = true;
 }
 
+void ShotPlanPlugin::adjustGrind(int steps) {
+    controller->updateLastAction();
+    std::lock_guard<std::mutex> lock(mutex);
+    if (step == Step::PLAN)
+        grind = shotplan::adjustGrind(grind, steps);
+}
+
 ShotPlanPlugin::View ShotPlanPlugin::view() {
     View result;
     if (controller == nullptr)
@@ -145,6 +161,7 @@ ShotPlanPlugin::View ShotPlanPlugin::view() {
     result.weight = weigher.fresh(now) ? weigher.weight() : 0;
     result.dose = step == Step::PLAN ? dose : weigher.dose();
     result.out = out;
+    result.grind = grind;
     return result;
 }
 
@@ -158,6 +175,7 @@ bool ShotPlanPlugin::apply(Profile &profile) {
     if (shotDose <= 0)
         return false;
     profile.applyShotPlan(shotDose, planned ? out : shotplan::suggestOut(shotDose, ratio));
+    profile.grind = planned ? grind : 0; // only a setting the user has seen goes into the history
     return true;
 }
 
@@ -167,6 +185,8 @@ void ShotPlanPlugin::onBrewStart() {
         saveProfileId = profileId;
         saveRatio = ratio;
     }
+    if (step == Step::PLAN)
+        saveGrind = grind;
     step = Step::CLOSED;
     tarePending = false;
 }

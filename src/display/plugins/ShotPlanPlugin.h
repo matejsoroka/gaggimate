@@ -22,6 +22,7 @@ class ShotPlanPlugin : public Plugin {
         float weight = 0;
         float dose = 0; // 0 = no steady dose yet
         float out = 0;
+        float grind = 0; // 0 = not set yet
     };
 
     void setup(Controller *controller, PluginManager *pluginManager) override;
@@ -34,6 +35,7 @@ class ShotPlanPlugin : public Plugin {
     void next();
     void back();
     void adjust(int grams);
+    void adjustGrind(int steps);
     View view();
     bool apply(Profile &profile); // false when there is no weighed dose
 
@@ -51,11 +53,13 @@ class ShotPlanPlugin : public Plugin {
     float ratio = shotplan::DEFAULT_RATIO;
     float dose = 0;
     float out = 0;
+    float grind = 0;
     bool adjusted = false;
     bool tarePending = false;
     float activityWeight = 0;
     String saveProfileId; // ratio to remember, written by loop()
     float saveRatio = 0;
+    float saveGrind = 0; // grinder setting to remember, 0 = nothing new
 };
 
 extern ShotPlanPlugin ShotPlanner;

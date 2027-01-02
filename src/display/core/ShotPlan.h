@@ -19,6 +19,10 @@ static constexpr uint32_t TARE_TIMEOUT_MS = 5000;
 static constexpr float MIN_RATIO = 1.0f;
 static constexpr float MAX_RATIO = 5.0f;
 static constexpr float DEFAULT_RATIO = 2.0f;
+static constexpr float MIN_GRIND = 1.0f; // numbers on the grinder's dial
+static constexpr float MAX_GRIND = 5.0f;
+static constexpr float FIRST_GRIND = 3.0f; // where the first tap starts
+static constexpr float GRIND_STEP = 0.25f;
 
 inline float round1(float v) { return std::round(v * 10.0f) / 10.0f; }
 inline float clampRatio(float ratio) {
@@ -95,6 +99,29 @@ inline float suggestOut(float dose, float ratio) { return round1(dose * clampRat
 
 inline float adjustOut(float dose, float out, int grams) {
     return round1(std::min(std::max(out + static_cast<float>(grams), dose * MIN_RATIO), dose * MAX_RATIO));
+}
+
+// The dial number the user set on the grinder; 0 = never told.
+inline float validGrind(float grind) { return grind >= MIN_GRIND && grind <= MAX_GRIND ? grind : 0.0f; }
+
+inline float adjustGrind(float grind, int steps) {
+    if (validGrind(grind) <= 0)
+        return FIRST_GRIND;
+    return std::min(std::max(grind + static_cast<float>(steps) * GRIND_STEP, MIN_GRIND), MAX_GRIND);
+}
+
+// "2.75", "2.5", "3"; empty when unknown.
+inline std::string grindText(float grind) {
+    if (validGrind(grind) <= 0)
+        return "";
+    char text[16];
+    snprintf(text, sizeof(text), "%.2f", grind);
+    std::string result = text;
+    while (result.back() == '0')
+        result.pop_back();
+    if (result.back() == '.')
+        result.pop_back();
+    return result;
 }
 
 // Remembered ratios, stored as "profileId=2.10,otherId=1.90".

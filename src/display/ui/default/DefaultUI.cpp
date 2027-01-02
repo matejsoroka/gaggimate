@@ -1015,6 +1015,12 @@ void DefaultUI::onShotPlanAction(ShotPlanAction action) {
     case ShotPlanAction::More:
         ShotPlanner.adjust(1);
         break;
+    case ShotPlanAction::GrindLess:
+        ShotPlanner.adjustGrind(-1);
+        break;
+    case ShotPlanAction::GrindMore:
+        ShotPlanner.adjustGrind(1);
+        break;
     case ShotPlanAction::Brew:
         ::controller.activate(); // closes the plan once the shot runs; a warning keeps it open behind its confirmation
         break;
